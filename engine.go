@@ -35,6 +35,7 @@ type Engine interface {
 	CachedSearchCount(entity Entity, indexName string, arguments ...interface{}) int
 	CachedSearchWithReferences(entities interface{}, indexName string, pager *Pager, arguments []interface{}, references []string) (totalRows int)
 	ClearCacheByIDs(entity Entity, ids ...uint64)
+	ClearCachedSearch(entity Entity, indexName string, arguments ...interface{})
 	LoadByID(id uint64, entity Entity, references ...string) (found bool)
 	Load(entity Entity, references ...string) (found bool)
 	LoadByIDs(ids []uint64, entities interface{}, references ...string) (found bool)
@@ -272,6 +273,10 @@ func (e *engineImplementation) CachedSearchWithReferences(entities interface{}, 
 
 func (e *engineImplementation) ClearCacheByIDs(entity Entity, ids ...uint64) {
 	clearByIDs(e, entity, ids...)
+}
+
+func (e *engineImplementation) ClearCachedSearch(entity Entity, indexName string, arguments ...interface{}) {
+	clearCachedSearch(e, entity, indexName, arguments...)
 }
 
 func (e *engineImplementation) LoadByID(id uint64, entity Entity, references ...string) (found bool) {
